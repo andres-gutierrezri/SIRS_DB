@@ -1,0 +1,121 @@
+erDiagram
+    ROLES ||--o{ USUARIOS : "1:N"
+    USUARIOS ||--o{ PROYECTOS : "1:N (creador)"
+    PROYECTOS ||--o{ SPRINTS : "1:N"
+    PROYECTOS ||--o{ CHECKLISTS : "1:N"
+    CHECKLISTS ||--o{ ITEMS_CHECKLIST : "1:N"
+    PROYECTOS ||--o{ DOCUMENTOS : "1:N"
+    USUARIOS ||--o{ PQRS : "1:N"
+    TIPOS_REQUISITO ||--o{ REQUISITOS : "1:N"
+    PROYECTOS ||--o{ REQUISITOS : "1:N"
+    PROYECTOS ||--o{ ASIGNACIONES_PROYECTO : "1:N"
+    USUARIOS ||--o{ ASIGNACIONES_PROYECTO : "1:N"
+
+    ROLES {
+      BIGINT id_rol PK
+      VARCHAR nombre UK
+      VARCHAR descripcion
+      TIMESTAMP creado_en
+      TIMESTAMP actualizado_en
+    }
+
+    USUARIOS {
+      BIGINT id_usuario PK
+      BIGINT id_rol FK
+      VARCHAR nombre
+      VARCHAR apellido
+      VARCHAR email UK
+      VARCHAR password_hash
+      ENUM estado
+      TIMESTAMP creado_en
+      TIMESTAMP actualizado_en
+    }
+
+    PROYECTOS {
+      BIGINT id_proyecto PK
+      BIGINT id_usuario_creador FK
+      VARCHAR nombre UK
+      TEXT descripcion
+      ENUM estado
+      TIMESTAMP creado_en
+      TIMESTAMP actualizado_en
+    }
+
+    ASIGNACIONES_PROYECTO {
+      BIGINT id_asignacion PK
+      BIGINT id_proyecto FK
+      BIGINT id_usuario FK
+      ENUM rol_en_proyecto
+      TIMESTAMP asignado_en
+    }
+
+    SPRINTS {
+      BIGINT id_sprint PK
+      BIGINT id_proyecto FK
+      VARCHAR nombre
+      DATE fecha_inicio
+      DATE fecha_fin
+      VARCHAR observaciones
+      TIMESTAMP creado_en
+      TIMESTAMP actualizado_en
+    }
+
+    TIPOS_REQUISITO {
+      BIGINT id_tipo PK
+      ENUM codigo UK
+      VARCHAR nombre
+      VARCHAR descripcion
+    }
+
+    REQUISITOS {
+      BIGINT id_requisito PK
+      BIGINT id_proyecto FK
+      BIGINT id_tipo FK
+      VARCHAR identificador
+      VARCHAR titulo
+      TEXT descripcion
+      ENUM prioridad
+      ENUM estado
+      TIMESTAMP creado_en
+      TIMESTAMP actualizado_en
+    }
+
+    CHECKLISTS {
+      BIGINT id_checklist PK
+      BIGINT id_proyecto FK
+      VARCHAR nombre
+      VARCHAR descripcion
+      TIMESTAMP creado_en
+      TIMESTAMP actualizado_en
+    }
+
+    ITEMS_CHECKLIST {
+      BIGINT id_item PK
+      BIGINT id_checklist FK
+      VARCHAR item
+      ENUM cumplido
+      VARCHAR observacion
+      TIMESTAMP creado_en
+      TIMESTAMP actualizado_en
+    }
+
+    DOCUMENTOS {
+      BIGINT id_documento PK
+      BIGINT id_proyecto FK
+      ENUM tipo
+      VARCHAR nombre
+      VARCHAR url
+      ENUM estado
+      TIMESTAMP creado_en
+      TIMESTAMP actualizado_en
+    }
+
+    PQRS {
+      BIGINT id_pqrs PK
+      BIGINT id_usuario FK
+      VARCHAR asunto
+      TEXT descripcion
+      TEXT respuesta
+      TIMESTAMP creado_en
+      TIMESTAMP actualizado_en
+    }
